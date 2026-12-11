@@ -1,16 +1,13 @@
 <?php
 
-namespace gipfl\Log\PsrLogCommon;
+namespace nonini\Log\PsrLogCommon;
 
 use Psr\Log\LoggerInterface;
 
 trait AdditionalContextLoggerCommonTrait
 {
-    /** @var array */
-    protected $context;
-
-    /** @var LoggerInterface */
-    protected $wrappedLogger;
+    protected array $context;
+    protected LoggerInterface $wrappedLogger;
 
     public function __construct(array $context, LoggerInterface $logger)
     {

@@ -1,9 +1,9 @@
 <?php
 
-namespace gipfl\Log\PsrLogV3;
+namespace nonini\Log\PsrLogV3;
 
-use gipfl\Log\Logger;
-use gipfl\Log\PsrLogCommon\AdditionalContextLoggerCommonTrait;
+use nonini\Log\Logger;
+use nonini\Log\PsrLogCommon\AdditionalContextLoggerCommonTrait;
 
 class AdditionalContextLoggerV3 extends Logger
 {

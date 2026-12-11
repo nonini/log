@@ -1,8 +1,9 @@
 <?php
 
-namespace gipfl\Log\PsrLogV1;
+namespace nonini\Log\PsrLogV1;
 
-use gipfl\Log\PsrLogCommon\LoggerCommonTrait;
+use nonini\Log\LogWriterWithContext;
+use nonini\Log\PsrLogCommon\LoggerCommonTrait;
 use Psr\Log\LoggerInterface;
 
 abstract class LoggerV1 implements LoggerInterface

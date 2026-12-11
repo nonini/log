@@ -1,61 +1,45 @@
 <?php
 
-namespace gipfl\Log\Writer;
+namespace nonini\Log\Writer;
 
-use gipfl\Log\LogLevel;
-use gipfl\Log\LogWriterWithContext;
-use gipfl\SystemD\NotificationSocket;
-use React\EventLoop\LoopInterface;
-use React\Stream\WritableStreamInterface;
+use nonini\Log\LogLevel;
+use nonini\Log\LogWriterWithContext;
+use nonini\systemd\NotificationMessage;
+use nonini\systemd\NotificationSocket;
 
 class JournaldLogger implements LogWriterWithContext
 {
-    const JOURNALD_SOCKET = '/run/systemd/journal/socket';
+    public const JOURNALD_SOCKET = '/run/systemd/journal/socket';
 
-    protected $socket;
+    protected NotificationSocket $socket;
+    protected array $extraFields = [];
 
-    protected $extraFields = [];
-
-    /**
-     * SystemdStdoutWriter constructor.
-     * @param LoopInterface $loop
-     * @param WritableStreamInterface|null $stdOut
-     */
-    public function __construct($socket = null)
+    public function __construct(string $socket = null)
     {
         $this->socket = new NotificationSocket($socket ?: self::JOURNALD_SOCKET);
     }
 
-    /**
-     * @param string|null $identifier
-     * @return $this
-     */
-    public function setIdentifier($identifier)
+    public function setIdentifier(?string $identifier): self
     {
         return $this->setExtraField('SYSLOG_IDENTIFIER', $identifier);
     }
 
-    /**
-     * @param string $name
-     * @param ?string $value
-     * @return $this
-     */
-    public function setExtraField($name, $value)
+    public function setExtraField(string $name, ?string $value): self
     {
         if ($value === null) {
             unset($this->extraFields[$name]);
         } else {
-            $this->extraFields[$name] = (string) $value;
+            $this->extraFields[$name] = $value;
         }
 
         return $this;
     }
 
-    public function write($level, $message, $context = [])
+    public function write(string $level, string $message, array $context = []): void
     {
-        $this->socket->send([
+        $this->socket->sendMessage(new NotificationMessage([
             'MESSAGE' => $message,
             'PRIORITY' => LogLevel::mapNameToNumeric($level),
-        ] + $context + $this->extraFields);
+        ] + $context + $this->extraFields));
     }
 }

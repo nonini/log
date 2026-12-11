@@ -1,8 +1,8 @@
 <?php
 
-namespace gipfl\Log;
+namespace nonini\Log;
 
 interface LogWriterWithContext extends LogWriter
 {
-    public function write($level, $message, $context = []);
+    public function write(string $level, string $message, array $context = []): void;
 }

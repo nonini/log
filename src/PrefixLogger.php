@@ -1,9 +1,9 @@
 <?php
 
-namespace gipfl\Log;
+namespace nonini\Log;
 
-use gipfl\Log\PsrLogV1\PrefixLoggerV1;
-use gipfl\Log\PsrLogV3\PrefixLoggerV3;
+use nonini\Log\PsrLogV1\PrefixLoggerV1;
+use nonini\Log\PsrLogV3\PrefixLoggerV3;
 
 // @codingStandardsIgnoreStart
 if (PsrVersion::isV3()) {

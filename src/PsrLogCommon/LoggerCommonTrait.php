@@ -1,10 +1,9 @@
 <?php
 
-namespace gipfl\Log\PsrLogCommon;
+namespace nonini\Log\PsrLogCommon;
 
-use gipfl\Log\LogFilter;
-use gipfl\Log\LogLevel;
-use gipfl\Log\LogWriter;
+use nonini\Log\LogFilter;
+use nonini\Log\LogWriter;
 use Psr\Log\LoggerTrait;
 
 use function array_values;
@@ -15,68 +14,42 @@ trait LoggerCommonTrait
     use LoggerTrait;
 
     /** @var LogWriter[] */
-    protected $writers = [];
+    protected array $writers = [];
 
     /** @var LogFilter[] */
-    protected $filters = [];
+    protected array $filters = [];
 
-    /**
-     * @param LogWriter $writer
-     */
-    public function addWriter(LogWriter $writer)
+    public function addWriter(LogWriter $writer): void
     {
         $this->writers[spl_object_hash($writer)] = $writer;
     }
 
-    /**
-     * @param LogFilter $filter
-     */
-    public function addFilter(LogFilter $filter)
+    public function addFilter(LogFilter $filter): void
     {
         $this->filters[spl_object_hash($filter)] = $filter;
     }
 
-    /**
-     * @return LogWriter[]
-     */
-    public function getWriters()
+    public function getWriters(): array
     {
         return array_values($this->writers);
     }
 
-    /**
-     * @return LogFilter[]
-     */
-    public function getFilters()
+    public function getFilters(): array
     {
         return array_values($this->filters);
     }
 
-    /**
-     * @param LogWriter $writer
-     */
-    public function removeWriter(LogWriter $writer)
+    public function removeWriter(LogWriter $writer): void
     {
         unset($this->filters[spl_object_hash($writer)]);
     }
 
-    /**
-     * @param LogFilter $filter
-     */
-    public function removeFilter(LogFilter $filter)
+    public function removeFilter(LogFilter $filter): void
     {
         unset($this->filters[spl_object_hash($filter)]);
     }
 
-    /**
-     * @deprecated Please use LogLevel::mapNameToNumeric()
-     */
-    public static function mapLogLevel($name)
-    {
-        return LogLevel::mapNameToNumeric($name);
-    }
-
-    public function wants($level, $message, array $context = [])
+    public function wants(string $level, string $message, array $context = []): bool
     {
         foreach ($this->filters as $filter) {
             if (! $filter->wants($level, $message, $context)) {
@@ -87,7 +60,7 @@ trait LoggerCommonTrait
         return true;
     }
 
-    protected function formatMessage($message, $context = [])
+    protected function formatMessage(string $message, array $context = []): string
     {
         if (empty($context)) {
             return $message;

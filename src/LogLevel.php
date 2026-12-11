@@ -1,22 +1,22 @@
 <?php
 
-namespace gipfl\Log;
+namespace nonini\Log;
 
 use InvalidArgumentException;
 use Psr\Log\LogLevel as PsrLogLevel;
 
 class LogLevel extends PsrLogLevel
 {
-    const LEVEL_EMERGENCY = 0;
-    const LEVEL_ALERT = 1;
-    const LEVEL_CRITICAL = 2;
-    const LEVEL_ERROR = 3;
-    const LEVEL_WARNING = 4;
-    const LEVEL_NOTICE = 5;
-    const LEVEL_INFO = 6;
-    const LEVEL_DEBUG = 7;
+    public const LEVEL_EMERGENCY = 0;
+    public const LEVEL_ALERT = 1;
+    public const LEVEL_CRITICAL = 2;
+    public const LEVEL_ERROR = 3;
+    public const LEVEL_WARNING = 4;
+    public const LEVEL_NOTICE = 5;
+    public const LEVEL_INFO = 6;
+    public const LEVEL_DEBUG = 7;
 
-    const MAP_NAME_TO_LEVEL = [
+    protected const MAP_NAME_TO_LEVEL = [
         self::EMERGENCY => self::LEVEL_EMERGENCY,
         self::ALERT     => self::LEVEL_ALERT,
         self::CRITICAL  => self::LEVEL_CRITICAL,
@@ -27,7 +27,7 @@ class LogLevel extends PsrLogLevel
         self::DEBUG     => self::LEVEL_DEBUG,
     ];
 
-    const MAP_LEVEL_TO_NAME = [
+    protected const MAP_LEVEL_TO_NAME = [
         self::LEVEL_EMERGENCY => self::EMERGENCY,
         self::LEVEL_ALERT     => self::ALERT,
         self::LEVEL_CRITICAL  => self::CRITICAL,
@@ -38,11 +38,7 @@ class LogLevel extends PsrLogLevel
         self::LEVEL_DEBUG     => self::DEBUG,
     ];
 
-    /**
-     * @param string $name
-     * @return int
-     */
-    public static function mapNameToNumeric($name)
+    public static function mapNameToNumeric(string $name): int
     {
         if (array_key_exists($name, static::MAP_NAME_TO_LEVEL)) {
             return static::MAP_NAME_TO_LEVEL[$name];
@@ -51,11 +47,7 @@ class LogLevel extends PsrLogLevel
         throw new InvalidArgumentException("$name is not a valid log level name");
     }
 
-    /**
-     * @param int $number
-     * @return string
-     */
-    public static function mapNumericToName($number)
+    public static function mapNumericToName(int $number): string
     {
         if (array_key_exists($number, static::MAP_LEVEL_TO_NAME)) {
             return static::MAP_LEVEL_TO_NAME[$number];

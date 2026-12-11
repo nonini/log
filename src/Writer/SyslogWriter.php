@@ -1,32 +1,25 @@
 <?php
 
-namespace gipfl\Log\Writer;
+namespace nonini\Log\Writer;
 
-use gipfl\Log\LogLevel;
-use gipfl\Log\LogWriter;
+use nonini\Log\LogLevel;
+use nonini\Log\LogWriter;
+
 use function openlog;
 use function syslog;
 
 class SyslogWriter implements LogWriter
 {
-    /** @var string */
-    protected $ident;
+    protected string $ident;
+    protected string $facility;
 
-    /** @var string */
-    protected $facility;
-
-    /**
-     * SyslogWriter constructor.
-     * @param string $ident
-     * @param string $facility
-     */
-    public function __construct($ident, $facility)
+    public function __construct(string $ident, string $facility)
     {
         $this->ident = $ident;
         $this->facility = $facility;
     }
 
-    public function write($level, $message)
+    public function write(string $level, string $message): void
     {
         openlog($this->ident, LOG_PID, $this->facility);
         syslog(LogLevel::mapNameToNumeric($level), str_replace("\n", '    ', $message));

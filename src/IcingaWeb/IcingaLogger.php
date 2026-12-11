@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\Log\IcingaWeb;
+namespace nonini\Log\IcingaWeb;
 
 use Icinga\Application\Logger as IcingaApplicationLogger;
 use Icinga\Exception\ConfigurationError;

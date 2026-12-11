@@ -1,43 +1,33 @@
 <?php
 
-namespace gipfl\Log\Writer;
+namespace nonini\Log\Writer;
 
-use gipfl\Log\LogWriter;
+use nonini\Log\LogWriter;
 use React\Stream\WritableStreamInterface;
 
 class WritableStreamWriter implements LogWriter
 {
-    const DEFAULT_SEPARATOR = PHP_EOL;
+    protected const DEFAULT_SEPARATOR = PHP_EOL;
 
-    /** @var WritableStreamInterface */
-    protected $stream;
+    protected WritableStreamInterface $stream;
+    protected string $separator = self::DEFAULT_SEPARATOR;
 
-    /** @var string */
-    protected $separator = self::DEFAULT_SEPARATOR;
-
-    /**
-     * WritableStreamWriter constructor.
-     * @param WritableStreamInterface $stream
-     */
     public function __construct(WritableStreamInterface $stream)
     {
         $this->setStream($stream);
     }
 
-    /**
-     * @param string $separator
-     */
-    public function setSeparator($separator)
+    public function setSeparator(string $separator): void
     {
         $this->separator = $separator;
     }
 
-    public function setStream(WritableStreamInterface $stream)
+    public function setStream(WritableStreamInterface $stream): void
     {
         $this->stream = $stream;
     }
 
-    public function write($level, $message)
+    public function write(string $level, string $message): void
     {
         $this->stream->write("$level: $message" . $this->separator);
     }

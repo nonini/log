@@ -1,14 +1,8 @@
 <?php
 
-namespace gipfl\Log;
+namespace nonini\Log;
 
 interface LogFilter
 {
-    /**
-     * @param string $level
-     * @param string $message
-     * @param array $context
-     * @return bool
-     */
-    public function wants($level, $message, $context = []);
+    public function wants(string $level, string $message, array $context = []): bool;
 }

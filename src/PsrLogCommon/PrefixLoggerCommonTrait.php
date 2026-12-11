@@ -1,18 +1,15 @@
 <?php
 
-namespace gipfl\Log\PsrLogCommon;
+namespace nonini\Log\PsrLogCommon;
 
 use Psr\Log\LoggerInterface;
 
 trait PrefixLoggerCommonTrait
 {
-    /** @var string */
-    protected $prefix;
+    protected string $prefix;
+    protected LoggerInterface $wrappedLogger;
 
-    /** @var LoggerInterface */
-    protected $wrappedLogger;
-
-    public function __construct($prefix, LoggerInterface $logger)
+    public function __construct(string $prefix, LoggerInterface $logger)
     {
         $this->prefix = $prefix;
         $this->wrappedLogger = $logger;

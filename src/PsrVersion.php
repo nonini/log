@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\Log;
+namespace nonini\Log;
 
 use Composer\InstalledVersions;
 use Psr\Log\LoggerInterface;

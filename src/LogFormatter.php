@@ -1,8 +1,8 @@
 <?php
 
-namespace gipfl\Log;
+namespace nonini\Log;
 
 interface LogFormatter
 {
-    public function format($level, $message, $context = []);
+    public function format(string $level, string $message, array $context = []);
 }

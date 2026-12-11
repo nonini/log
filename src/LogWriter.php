@@ -1,8 +1,8 @@
 <?php
 
-namespace gipfl\Log;
+namespace nonini\Log;
 
 interface LogWriter
 {
-    public function write($level, $message);
+    public function write(string $level, string $message);
 }

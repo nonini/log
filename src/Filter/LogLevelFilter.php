@@ -1,19 +1,15 @@
 <?php
 
-namespace gipfl\Log\Filter;
+namespace nonini\Log\Filter;
 
-use gipfl\Log\LogFilter;
-use gipfl\Log\LogLevel;
+use nonini\Log\LogFilter;
+use nonini\Log\LogLevel;
 
 class LogLevelFilter implements LogFilter
 {
-    /** @var int */
-    protected $level;
+    protected int $level;
 
-    /**
-     * @param string $level
-     */
-    public function __construct($level)
+    public function __construct(string $level)
     {
         $this->level = LogLevel::mapNameToNumeric($level);
     }
@@ -24,15 +20,12 @@ class LogLevelFilter implements LogFilter
      * @param array $context
      * @return bool
      */
-    public function wants($level, $message, $context = [])
+    public function wants(string $level, string $message, array $context = []): bool
     {
         return LogLevel::mapNameToNumeric($level) <= $this->level;
     }
 
-    /**
-     * @return string
-     */
-    public function getLevel()
+    public function getLevel(): string
     {
         return LogLevel::mapNumericToName($this->level);
     }

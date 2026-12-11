@@ -1,13 +1,13 @@
 <?php
 
-namespace gipfl\Log\Writer;
+namespace nonini\Log\Writer;
 
-use gipfl\Log\Logger;
-use gipfl\Log\LogWriterWithContext;
+use nonini\Log\Logger;
+use nonini\Log\LogWriterWithContext;
 
 class ProxyLogWriter extends Logger implements LogWriterWithContext
 {
-    public function write($level, $message, $context = [])
+    public function write(string $level, string $message, array $context = []): void
     {
         $this->log($level, $message, $context);
     }

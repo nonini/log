@@ -1,9 +1,9 @@
 <?php
 
-namespace gipfl\Log\PsrLogV3;
+namespace nonini\Log\PsrLogV3;
 
-use gipfl\Log\Logger;
-use gipfl\Log\PsrLogCommon\PrefixLoggerCommonTrait;
+use nonini\Log\Logger;
+use nonini\Log\PsrLogCommon\PrefixLoggerCommonTrait;
 
 class PrefixLoggerV3 extends Logger
 {

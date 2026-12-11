@@ -1,44 +1,33 @@
 <?php
 
-namespace gipfl\Log\Writer;
+namespace nonini\Log\Writer;
 
-use gipfl\Log\LogWriterWithContext;
-use gipfl\Protocol\JsonRpc\JsonRpcConnection;
+use nonini\Log\LogWriterWithContext;
+use nonini\Protocol\JsonRpc\JsonRpcConnection;
+
 use function iconv;
 use function microtime;
 
 class JsonRpcConnectionWriter implements LogWriterWithContext
 {
-    const DEFAULT_RPC_METHOD = 'logger.log';
+    protected const DEFAULT_RPC_METHOD = 'logger.log';
 
-    /** @var JsonRpcConnection */
-    protected $connection;
+    protected JsonRpcConnection $connection;
+    protected string $method = self::DEFAULT_RPC_METHOD;
+    protected array $defaultContext;
 
-    /** @var string */
-    protected $method = self::DEFAULT_RPC_METHOD;
-
-    /** @var array */
-    protected $defaultContext;
-
-    /**
-     * @param JsonRpcConnection $connection
-     * @param array $defaultContext
-     */
-    public function __construct(JsonRpcConnection $connection, $defaultContext = [])
+    public function __construct(JsonRpcConnection $connection, array $defaultContext = [])
     {
         $this->connection = $connection;
         $this->defaultContext = $defaultContext;
     }
 
-    /**
-     * @param string $method
-     */
-    public function setMethod($method)
+    public function setMethod(string $method): void
     {
         $this->method = $method;
     }
 
-    public function write($level, $message, $context = [])
+    public function write(string $level, string $message, array $context = []): void
     {
         $message = iconv('UTF-8', 'UTF-8//IGNORE', $message);
         $this->connection->notification($this->method, $this->defaultContext + [
